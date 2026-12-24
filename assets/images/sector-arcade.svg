@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <rect width="400" height="220" fill="#250209"/>
+  <!-- Arcade floor grid -->
+  <g stroke="#89235B" stroke-width="1">
+    <line x1="0" y1="170" x2="400" y2="170"/>
+    <line x1="0" y1="192" x2="400" y2="192"/>
+    <line x1="200" y1="150" x2="20" y2="220"/>
+    <line x1="200" y1="150" x2="120" y2="220"/>
+    <line x1="200" y1="150" x2="280" y2="220"/>
+    <line x1="200" y1="150" x2="380" y2="220"/>
+  </g>
+  <!-- Left & Right Ghost Cabinets -->
+  <polygon points="48,58 106,58 112,118 112,182 42,182 42,118" fill="#250209" stroke="#89235B" stroke-width="1.5"/>
+  <rect x="52" y="72" width="44" height="32" fill="#89235B" fill-opacity="0.35" stroke="#89235B"/>
+  <polygon points="294,58 352,58 358,118 358,182 288,182 288,118" fill="#250209" stroke="#89235B" stroke-width="1.5"/>
+  <rect x="304" y="72" width="44" height="32" fill="#89235B" fill-opacity="0.35" stroke="#89235B"/>
+  <!-- Center Hero Arcade Cabinet -->
+  <polygon points="150,24 250,24 260,118 260,198 140,198 140,118" fill="#250209" stroke="#F10291" stroke-width="2.5"/>
+  <rect x="158" y="34" width="84" height="16" fill="#F10291" fill-opacity="0.25" stroke="#FFCAE4" stroke-width="1"/>
+  <rect x="160" y="58" width="80" height="54" fill="#89235B" fill-opacity="0.4" stroke="#FFCAE4" stroke-width="1.5"/>
+  <!-- CRT Signal Wave -->
+  <polyline points="166,85 180,85 188,68 198,100 208,76 216,85 234,85" stroke="#FFF3F2" stroke-width="2" fill="none"/>
+  <!-- Joystick & Buttons -->
+  <polygon points="145,118 255,118 262,132 138,132" fill="#89235B" stroke="#F10291" stroke-width="1.5"/>
+  <line x1="172" y1="124" x2="172" y2="112" stroke="#FFF3F2" stroke-width="2.5"/>
+  <circle cx="172" cy="111" r="4" fill="#F10291"/>
+  <circle cx="212" cy="125" r="3.5" fill="#FFCAE4"/>
+  <circle cx="226" cy="125" r="3.5" fill="#FFF3F2"/>
+  <rect x="184" y="152" width="32" height="24" stroke="#F10291" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <rect width="400" height="220" fill="#250209"/>
+  <ellipse cx="200" cy="178" rx="165" ry="26" fill="#89235B" fill-opacity="0.25" stroke="#89235B" stroke-width="1.5"/>
+  <!-- Digital Willow / Spore Trees -->
+  <path d="M120 178 V108 L90 78 M120 120 L146 92" stroke="#F10291" stroke-width="2"/>
+  <path d="M280 178 V102 L252 72 M280 116 L310 86" stroke="#F10291" stroke-width="2"/>
+  <path d="M200 184 V94 L168 58 M200 94 L232 58 M200 122 L176 102" stroke="#FFCAE4" stroke-width="2"/>
+  <!-- Glowing constellation links -->
+  <polyline points="90,78 168,58 232,58 310,86" stroke="#FFCAE4" stroke-opacity="0.55" stroke-dasharray="4 4"/>
+  <!-- Floating particles & nodes -->
+  <circle cx="90" cy="78" r="6" fill="#F10291" stroke="#FFF3F2" stroke-width="1.5"/>
+  <circle cx="146" cy="92" r="4" fill="#FFCAE4"/>
+  <circle cx="168" cy="58" r="7" fill="#F10291" stroke="#FFF3F2" stroke-width="1.5"/>
+  <circle cx="232" cy="58" r="7" fill="#F10291" stroke="#FFF3F2" stroke-width="1.5"/>
+  <circle cx="252" cy="72" r="5" fill="#FFCAE4"/>
+  <circle cx="310" cy="86" r="6" fill="#F10291" stroke="#FFF3F2" stroke-width="1.5"/>
+  <circle cx="200" cy="40" r="4" fill="#FFF3F2"/>
+  <circle cx="62" cy="48" r="2.5" fill="#FFCAE4"/>
+  <circle cx="346" cy="46" r="2.5" fill="#FFF3F2"/>
+  <circle cx="138" cy="36" r="2" fill="#F10291"/>
+  <circle cx="268" cy="34" r="2" fill="#FFCAE4"/>
+</svg>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#250209">
+  <meta name="description"
+    content="ZAZA — Enter the signal. Explore the unknown. An interactive cyberpunk digital universe featuring playable arcade games, an exploration world, a cyber terminal, achievements, and synthwave visuals.">
+  <title>ZAZA — ENTER THE SIGNAL</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./script.js"></script>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">SKIP TO SIGNAL</a>
+
+  <!-- Persistent Animated Cyberpunk Canvas & CRT Atmospheric Layers -->
+  <canvas id="void-canvas" class="void-canvas" aria-hidden="true"></canvas>
+  <div class="crt-scanlines" aria-hidden="true"></div>
+  <div class="crt-vignette" aria-hidden="true"></div>
+  <div class="glitch-overlay" aria-hidden="true"></div>
+
+  <!-- Screen Transition Wipe Banner -->
+  <div id="transition-wipe" class="transition-wipe" aria-hidden="true">
+    <span class="transition-wipe__text">// SYNCING SECTOR...</span>
+  </div>
+
+  <!-- Persistent HUD Header -->
+  <header class="hud-header" id="hud-header">
+    <div class="hud-header__left">
+      <button type="button" class="brand-logo" id="btn-brand-home" aria-label="ZAZA Home">
+        <span class="brand-logo__mark" aria-hidden="true">◈</span>
+        <span class="brand-logo__text">ZAZA</span>
+      </button>
+
+      <div class="system-status" id="system-status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-label" id="status-label">SYSTEM ONLINE</span>
+      </div>
+
+      <div class="hud-clock" id="hud-clock" aria-label="System Clock">00:00:00</div>
+    </div>
+
+    <nav class="hud-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-btn is-active" data-nav="home">
+        <span class="nav-btn__index">00</span> HOME
+      </button>
+      <button type="button" class="nav-btn" data-nav="explore">
+        <span class="nav-btn__index">01</span> EXPLORE
+      </button>
+      <button type="button" class="nav-btn" data-nav="arcade">
+        <span class="nav-btn__index">02</span> ARCADE
+      </button>
+      <button type="button" class="nav-btn" data-nav="profile">
+        <span class="nav-btn__index">03</span> PROFILE
+      </button>
+    </nav>
+
+    <div class="hud-controls">
+      <button type="button" class="util-btn" id="btn-terminal-toggle" aria-label="Open Cyber Terminal (Shortcut /)">
+        <span class="util-btn__code">[/]</span> TERMINAL
+      </button>
+      <button type="button" class="util-btn" id="btn-glitch-toggle" aria-pressed="false">
+        GLITCH: <span id="glitch-state-label">OFF</span>
+      </button>
+      <button type="button" class="util-btn" id="btn-sound-toggle" aria-pressed="false">
+        SFX: <span id="sound-state-label">OFF</span>
+      </button>
+      <button type="button" class="mobile-menu-btn" id="btn-mobile-menu" aria-expanded="false"
+        aria-controls="mobile-nav-drawer" aria-label="Toggle Menu">
+        <span class="mobile-menu-btn__bars" aria-hidden="true"></span>
+        <span class="mobile-menu-btn__label">MENU</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+    <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+      <button type="button" class="mobile-nav-btn is-active" data-nav="home">00 // HOME</button>
+      <button type="button" class="mobile-nav-btn" data-nav="explore">01 // EXPLORE VOID</button>
+      <button type="button" class="mobile-nav-btn" data-nav="arcade">02 // ARCADE MODE</button>
+      <button type="button" class="mobile-nav-btn" data-nav="profile">03 // PROFILE &amp; LOGS</button>
+      <button type="button" class="mobile-nav-btn" id="btn-mobile-terminal">[/] // CYBER TERMINAL</button>
+    </nav>
+  </div>
+
+  <!-- Main Interactive Viewport -->
+  <main id="main-content" class="viewport-main">
+
+    <!-- ==================== SCREEN 00: LANDING HERO ==================== -->
+    <section id="screen-home" class="screen screen--home is-active" aria-labelledby="hero-heading">
+      <div class="hero-top-strip" aria-hidden="true">
+        <div class="hero-pixel-lives">
+          <span class="pixel-badge">✦ ✦ ✦</span>
+          <span class="pixel-mode-label">SIGNAL // UNLIMITED</span>
+        </div>
+        <div class="hero-battery-pill">
+          <span class="battery-icon"><span class="battery-fill"></span></span>
+          <span>NODE 99%</span>
+        </div>
+      </div>
+
+      <div class="hero-frame">
+        <div class="hero-hud-meta">
+          <span class="hero-kicker">[ SIGNAL DETECTED ] — WELCOME, <span id="hero-player-name">PLAYER</span></span>
+          <span class="hero-cycle">CYCLE // 198X-VOID</span>
+        </div>
+
+        <h1 id="hero-heading" class="hero-title" data-text="HELLO AND WELCOME_">
+          <span class="hero-title__line hero-title__line--top"><span class="spark-glyph" aria-hidden="true">✦</span>
+            HELLO AND <span class="spark-glyph" aria-hidden="true">✦</span></span>
+          <span class="hero-title__line hero-title__line--accent">WELCOME<span class="cursor-blink"
+              aria-hidden="true">_</span></span>
+        </h1>
+
+        <div class="hero-tri-stars" aria-hidden="true">
+          <svg class="tri-star tri-star--sm" viewBox="0 0 32 32" fill="none">
+            <path d="M16 1 C17 11 21 15 31 16 C21 17 17 21 16 31 C15 21 11 17 1 16 C11 15 15 11 16 1 Z" fill="#FFCAE4"
+              stroke="#F10291" stroke-width="1" />
+          </svg>
+          <svg class="tri-star tri-star--lg" viewBox="0 0 48 48" fill="none">
+            <path d="M24 2 C25.5 17 31 22.5 46 24 C31 25.5 25.5 31 24 46 C22.5 31 17 25.5 2 24 C17 22.5 22.5 17 24 2 Z"
+              fill="#FFF3F2" stroke="#F10291" stroke-width="1.5" />
+          </svg>
+          <svg class="tri-star tri-star--sm" viewBox="0 0 32 32" fill="none">
+            <path d="M16 1 C17 11 21 15 31 16 C21 17 17 21 16 31 C15 21 11 17 1 16 C11 15 15 11 16 1 Z" fill="#FFCAE4"
+              stroke="#F10291" stroke-width="1" />
+          </svg>
+        </div>
+
+        <p class="hero-subtitle">
+          A DIGITAL PLAYGROUND BEYOND REALITY.<br>
+          EXPLORE THE UNKNOWN. FIND THE SIGNAL.
+        </p>
+
+        <p class="hero-tagline">ENTER THE SIGNAL. EXPLORE THE UNKNOWN.</p>
+
+        <div class="hero-actions">
+          <button type="button" class="cyber-btn cyber-btn--ghost" id="btn-go-home">
+            <span class="cyber-btn__tag">00</span> GO HOME
+          </button>
+          <button type="button" class="cyber-btn cyber-btn--primary" id="btn-hero-play">
+            <span class="cyber-btn__tag">01</span> PLAY GAME
+          </button>
+          <button type="button" class="cyber-btn cyber-btn--secondary" id="btn-hero-explore">
+            <span class="cyber-btn__tag">02</span> EXPLORE VOID
+          </button>
+        </div>
+
+        <div class="hero-terminal-hint">
+          <span>PRESS <kbd>/</kbd> TO OPEN CYBER TERMINAL</span>
+          <span class="hint-sep" aria-hidden="true">//</span>
+          <span id="home-signal-ping">SIGNAL LOCK: STANDBY</span>
+        </div>
+      </div>
+
+      <div class="hero-telemetry-bar" aria-label="Sector Coordinates">
+        <div class="telemetry-cell">
+          <span class="telemetry-label">LOCATION</span>
+          <span class="telemetry-value">SECTOR 00 // OUTER_GRID</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">COORDINATES</span>
+          <span class="telemetry-value" id="hud-coordinates">X: 000.00 // Y: 000.00 // 88.4 MHz</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">DISCOVERY</span>
+          <span class="telemetry-value" id="home-discovery-summary">0 / 4 SECTORS // 0 / 7 BADGES</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 01: EXPLORE VOID ==================== -->
+    <section id="screen-explore" class="screen screen--explore" hidden aria-labelledby="explore-heading">
+      <div class="section-shell">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">[ WORLD ATLAS // DIMENSIONAL SECTORS ]</p>
+            <h2 id="explore-heading" class="section-title">EXPLORE VOID_</h2>
+            <p class="section-desc">Navigate fractured cyberpunk sectors. Stabilize anomalies to extract relics and
+              unlock the encrypted Void Core.</p>
+          </div>
+          <div class="section-metrics">
+            <div class="metric-chip">
+              <span class="metric-chip__label">SECTORS</span>
+              <span class="metric-chip__val" id="explore-discovered-count">0 / 4</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-chip__label">RELICS</span>
+              <span class="metric-chip__val" id="explore-relic-count">0 / 5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="explore-grid" id="explore-grid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 02: ARCADE MODE ==================== -->
+    <section id="screen-arcade" class="screen screen--arcade" hidden aria-labelledby="arcade-heading">
+      <div class="section-shell">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">[ SYNTHETIC CABINET DECK // 03 UNITS ]</p>
+            <h2 id="arcade-heading" class="section-title">ARCADE MODE_</h2>
+            <p class="section-desc">Select a retro unit below. High scores, cleared levels, and milestone victories sync
+              directly to your operator profile.</p>
+          </div>
+          <div class="section-metrics">
+            <div class="metric-chip">
+              <span class="metric-chip__label">CLEARED</span>
+              <span class="metric-chip__val" id="arcade-cleared-count">0 / 3</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-chip__label">BEST SCORE</span>
+              <span class="metric-chip__val" id="arcade-best-overall">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arcade Game Selection Hub -->
+        <div class="arcade-hub" id="arcade-hub">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+        <!-- Active Arcade Cabinet Stage -->
+        <div class="arcade-stage" id="arcade-stage" hidden>
+          <div class="cabinet-topbar">
+            <button type="button" class="cyber-btn cyber-btn--ghost cyber-btn--sm" id="btn-arcade-back">
+              ← ARCADE HUB
+            </button>
+            <div class="cabinet-title-wrap">
+              <span class="cabinet-unit-code" id="cabinet-unit-code">UNIT 01</span>
+              <h3 class="cabinet-game-title" id="cabinet-game-title">SIGNAL SMASHER</h3>
+            </div>
+            <div class="cabinet-controls">
+              <button type="button" class="cyber-btn cyber-btn--secondary cyber-btn--sm"
+                id="btn-game-pause">PAUSE</button>
+              <button type="button" class="cyber-btn cyber-btn--primary cyber-btn--sm"
+                id="btn-game-restart">RESTART</button>
+            </div>
+          </div>
+
+          <div class="cabinet-hud-strip">
+            <div class="cabinet-stat">
+              <span class="cabinet-stat__label" id="hud-stat-1-label">SCORE</span>
+              <span class="cabinet-stat__val" id="hud-stat-1-val">0</span>
+            </div>
+            <div class="cabinet-stat">
+              <span class="cabinet-stat__label" id="hud-stat-2-label">TIMER</span>
+              <span class="cabinet-stat__val" id="hud-stat-2-val">30s</span>
+            </div>
+            <div class="cabinet-stat">
+              <span class="cabinet-stat__label" id="hud-stat-3-label">TARGET</span>
+              <span class="cabinet-stat__val" id="hud-stat-3-val">1500</span>
+            </div>
+            <div class="cabinet-stat">
+              <span class="cabinet-stat__label">HIGH SCORE</span>
+              <span class="cabinet-stat__val" id="hud-stat-high-val">0</span>
+            </div>
+          </div>
+
+          <p class="cabinet-instructions" id="cabinet-instructions">Click or tap neon targets before they decay. Reach
+            1,500 points before the countdown ends.</p>
+
+          <div class="cabinet-screen-frame">
+            <!-- Canvas arena for Signal Smasher & Void Runner -->
+            <canvas id="arcade-canvas" class="arcade-canvas" width="780" height="440"></canvas>
+
+            <!-- Board for Memory Glitch -->
+            <div id="memory-board" class="memory-board" hidden>
+              <div class="memory-status-banner" id="memory-status-banner">PRESS START OR RESTART TO SYNC</div>
+              <div class="memory-grid" id="memory-grid">
+                <button type="button" class="memory-pad" data-pad="0" aria-label="Symbol Apex">
+                  <span class="memory-pad__glyph" aria-hidden="true">▲</span>
+                  <span class="memory-pad__name">APEX // 01</span>
+                </button>
+                <button type="button" class="memory-pad" data-pad="1" aria-label="Symbol Nexus">
+                  <span class="memory-pad__glyph" aria-hidden="true">◆</span>
+                  <span class="memory-pad__name">NEXUS // 02</span>
+                </button>
+                <button type="button" class="memory-pad" data-pad="2" aria-label="Symbol Pulse">
+                  <span class="memory-pad__glyph" aria-hidden="true">◉</span>
+                  <span class="memory-pad__name">PULSE // 03</span>
+                </button>
+                <button type="button" class="memory-pad" data-pad="3" aria-label="Symbol Matrix">
+                  <span class="memory-pad__glyph" aria-hidden="true">▣</span>
+                  <span class="memory-pad__name">MATRIX // 04</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- In-Cabinet State Overlay (Start / Pause / Win / Game Over) -->
+            <div id="game-overlay" class="game-overlay" hidden>
+              <div class="game-overlay__box">
+                <p class="game-overlay__kicker" id="overlay-kicker">// STATUS</p>
+                <h4 class="game-overlay__title" id="overlay-title">PAUSED</h4>
+                <p class="game-overlay__msg" id="overlay-msg">Simulation halted.</p>
+                <div class="game-overlay__actions">
+                  <button type="button" class="cyber-btn cyber-btn--primary" id="btn-overlay-primary">RESUME</button>
+                  <button type="button" class="cyber-btn cyber-btn--ghost" id="btn-overlay-secondary">HUB</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile / Pointer Touch Bar for Void Runner -->
+          <div class="runner-touch-bar" id="runner-touch-bar" hidden>
+            <button type="button" class="cyber-btn cyber-btn--primary runner-jump-btn" id="btn-runner-jump">
+              ▲ JUMP [ SPACE / TAP ]
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 03: PROFILE, ACHIEVEMENTS & INVENTORY ==================== -->
+    <section id="screen-profile" class="screen screen--profile" hidden aria-labelledby="profile-heading">
+      <div class="section-shell">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">[ OPERATOR DOSSIER // LOCAL STORAGE SYNCED ]</p>
+            <h2 id="profile-heading" class="section-title">PLAYER PROFILE_</h2>
+            <p class="section-desc">Track your rank, arcade records, discovered sectors, unlocked achievements, and
+              collected digital artifacts.</p>
+          </div>
+          <div class="section-metrics">
+            <button type="button" class="cyber-btn cyber-btn--ghost cyber-btn--sm" id="btn-reset-request">
+              RESET PROGRESS
+            </button>
+          </div>
+        </div>
+
+        <!-- Operator Card & Stats -->
+        <div class="profile-grid">
+          <div class="cyber-panel profile-identity-panel">
+            <div class="panel-header-line">
+              <span class="panel-tag">// OPERATOR ID</span>
+              <span class="rank-badge" id="profile-rank-badge">INITIATE</span>
+            </div>
+
+            <form id="nickname-form" class="nickname-form">
+              <label for="input-nickname" class="field-label">CALLSIGN / NICKNAME</label>
+              <div class="nickname-input-row">
+                <input type="text" id="input-nickname" class="cyber-input" maxlength="18" placeholder="GHOST_RUNNER"
+                  autocomplete="off">
+                <button type="submit" class="cyber-btn cyber-btn--primary cyber-btn--sm">SAVE ID</button>
+              </div>
+              <p class="field-feedback" id="nickname-feedback" aria-live="polite"></p>
+            </form>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-box__label">GAMES PLAYED</span>
+                <span class="stat-box__val" id="stat-games-played">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__label">HIGHEST SCORE</span>
+                <span class="stat-box__val" id="stat-highest-score">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__label">SECTORS FOUND</span>
+                <span class="stat-box__val" id="stat-locations">0 / 4</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__label">ACHIEVEMENTS</span>
+                <span class="stat-box__val" id="stat-achievements">0 / 7</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__label">COLLECTIBLES</span>
+                <span class="stat-box__val" id="stat-collectibles">0 / 5</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__label">PLAYER RANK</span>
+                <span class="stat-box__val stat-box__val--rank" id="stat-rank">INITIATE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inventory & Collectibles Panel -->
+          <div class="cyber-panel">
+            <div class="panel-header-line">
+              <span class="panel-tag">// DIGITAL INVENTORY</span>
+              <span class="panel-count" id="inventory-count-label">0 / 5 RELICS</span>
+            </div>
+            <div class="inventory-grid" id="inventory-grid">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements Grid -->
+        <div class="cyber-panel achievements-panel">
+          <div class="panel-header-line">
+            <span class="panel-tag">// ACHIEVEMENT MATRIX</span>
+            <span class="panel-count" id="achievements-count-label">0 / 7 UNLOCKED</span>
+          </div>
+          <div class="achievements-grid" id="achievements-grid">
+            <!-- Populated dynamically by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Sector Experience Modal -->
+  <div id="sector-modal" class="cyber-modal" role="dialog" aria-modal="true" aria-labelledby="sector-modal-title"
+    hidden>
+    <div class="cyber-modal__backdrop" id="sector-modal-backdrop"></div>
+    <div class="cyber-modal__dialog sector-dialog">
+      <div class="modal-topbar">
+        <div>
+          <span class="modal-kicker" id="sector-modal-code">SECTOR 01</span>
+          <h3 class="modal-title" id="sector-modal-title">THE NEON DISTRICT</h3>
+        </div>
+        <button type="button" class="cyber-btn cyber-btn--ghost cyber-btn--sm" id="btn-sector-close"
+          aria-label="Exit Sector">
+          [ESC] EXIT SECTOR
+        </button>
+      </div>
+      <div class="sector-modal__body" id="sector-modal-body">
+        <!-- Interactive location experience injected here by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Cyber Terminal Overlay -->
+  <div id="terminal-modal" class="cyber-modal" role="dialog" aria-modal="true" aria-labelledby="terminal-title" hidden>
+    <div class="cyber-modal__backdrop" id="terminal-modal-backdrop"></div>
+    <div class="cyber-modal__dialog terminal-dialog">
+      <div class="terminal-topbar">
+        <div class="terminal-topbar__title" id="terminal-title">
+          <span class="terminal-led" aria-hidden="true"></span>
+          ZAZA//OS v8.4 — CYBER TERMINAL // tty0
+        </div>
+        <button type="button" class="cyber-btn cyber-btn--ghost cyber-btn--sm" id="btn-terminal-close"
+          aria-label="Close Terminal">
+          [ESC] CLOSE
+        </button>
+      </div>
+      <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+      <div class="terminal-quick-cmds" aria-label="Quick Commands">
+        <button type="button" class="quick-cmd-chip" data-cmd="help">help</button>
+        <button type="button" class="quick-cmd-chip" data-cmd="status">status</button>
+        <button type="button" class="quick-cmd-chip" data-cmd="explore">explore</button>
+        <button type="button" class="quick-cmd-chip" data-cmd="play">play</button>
+        <button type="button" class="quick-cmd-chip" data-cmd="achievements">achievements</button>
+        <button type="button" class="quick-cmd-chip" data-cmd="inventory">inventory</button>
+        <button type="button" class="quick-cmd-chip" data-cmd="secret">secret</button>
+        <button type="button" class="quick-cmd-chip" data-cmd="clear">clear</button>
+      </div>
+      <form id="terminal-form" class="terminal-input-bar">
+        <label for="terminal-input" class="terminal-prompt">player@zaza:~$</label>
+        <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false"
+          placeholder="type 'help' and press Enter...">
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Progress Modal -->
+  <div id="confirm-reset-modal" class="cyber-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title"
+    hidden>
+    <div class="cyber-modal__backdrop" id="reset-modal-backdrop"></div>
+    <div class="cyber-modal__dialog confirm-dialog">
+      <p class="modal-kicker">// CAUTION: IRREVERSIBLE</p>
+      <h3 class="modal-title" id="reset-modal-title">WIPE OPERATOR DATA?</h3>
+      <p class="confirm-dialog__text">
+        This will clear your callsign, high scores, discovered sectors, collected relics, and unlocked achievements from
+        LocalStorage.
+      </p>
+      <div class="confirm-dialog__actions">
+        <button type="button" class="cyber-btn cyber-btn--primary" id="btn-reset-confirm">CONFIRM WIPE</button>
+        <button type="button" class="cyber-btn cyber-btn--ghost" id="btn-reset-cancel">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Compact HUD Footer -->
+  <footer class="hud-footer">
+    <div class="hud-footer__left">ZAZA — ENTER THE SIGNAL. EXPLORE THE UNKNOWN.</div>
+    <div class="hud-footer__right">
+      <span><kbd>/</kbd> TERMINAL</span>
+      <span><kbd>ESC</kbd> CLOSE</span>
+      <span>3RD YEAR CS PORTFOLIO</span>
+    </div>
+  </footer>
+</body>
+
+</html>
